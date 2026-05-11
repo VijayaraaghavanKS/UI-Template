@@ -3,10 +3,14 @@
 import { motion, useReducedMotion } from "framer-motion";
 import type { PropsWithChildren } from "react";
 
+/**
+ * Scroll-into-view fade-up wrapper.
+ * Clinical-credible easing: short, decisive, no spring.
+ */
 export function Reveal({
   children,
   delay = 0,
-  y = 16,
+  y = 12,
   className,
 }: PropsWithChildren<{ delay?: number; y?: number; className?: string }>) {
   const reduce = useReducedMotion();
@@ -16,7 +20,7 @@ export function Reveal({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}

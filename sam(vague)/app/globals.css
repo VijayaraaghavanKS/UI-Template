@@ -1,73 +1,124 @@
 @import "tailwindcss";
 
-@theme {
-  --color-brand: var(--brand-primary);
-  --color-brand-2: var(--brand-secondary);
-  --color-surface: var(--surface);
-  --color-ink: var(--ink);
-  --color-ink-muted: var(--ink-muted);
-  --color-success: var(--success);
+/* ============================================================
+   Vivo — Clinic SPA
+   Direction: Bold Modernist · Clinical Credible
+   Cool-neutral canvas · single saturated medical-grade accent
+   Sharp 0-4px radii · 1px hairlines · generous whitespace
+   ============================================================ */
 
-  --radius-card: 20px;
+@theme {
+  --color-canvas: var(--canvas);
+  --color-paper: var(--paper-tile);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-mute: var(--ink-mute);
+  --color-line: var(--line);
+  --color-signal: var(--signal);
+  --color-signal-2: var(--signal-2);
+  --color-warn: var(--warn);
+
+  --radius-tile: 4px;
   --radius-pill: 999px;
 
-  --shadow-soft: 0 10px 30px -12px rgba(15, 27, 45, 0.12);
-  --shadow-lift: 0 24px 60px -24px rgba(15, 27, 45, 0.25);
+  --shadow-flat: 0 1px 0 0 var(--line);
+  --shadow-rise: 0 1px 2px rgba(11, 15, 14, 0.04), 0 12px 32px -24px rgba(11, 15, 14, 0.18);
 
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-clinical: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --font-serif: var(--font-fraunces);
+  --font-display: var(--font-instrument);
   --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
 
   --container-7xl: 80rem;
 }
 
+/* ============================================================
+   Per-vertical palettes — each derived from current-2026
+   industry leaders in that vertical, NOT a generic ramp.
+   Single confident accent + warm ink + neutral canvas.
+   ============================================================ */
+
 :root {
-  /* Default vertical: dental */
-  --brand-primary: #0e7c7b;
-  --brand-secondary: #f4a261;
-  --surface: #faf7f2;
-  --ink: #0f1b2d;
-  --ink-muted: #5a6473;
-  --success: #2e7d5b;
+  /* Default: dental — clinical spruce (Forward / One Medical family) */
+  --canvas: #F6F5F0;
+  --paper-tile: #FFFFFF;
+  --ink: #0B100E;
+  --ink-2: #1F2624;
+  --ink-mute: #5D6663;
+  --line: #E4E2DA;
+  --signal: #0E4D3E;
+  --signal-2: #1B7A5E;
+  --warn: #B23A2A;
 }
 
 [data-vertical="derma"] {
-  --brand-primary: #c46781;
-  --brand-secondary: #e8b4bc;
+  /* warm clinical clay — Hims/Ro derma family, not peach-cream */
+  --canvas: #F4F1ED;
+  --line: #E3DDD3;
+  --signal: #8A3A2B;
+  --signal-2: #C45A3A;
 }
 [data-vertical="peds"] {
-  --brand-primary: #ef6c57;
-  --brand-secondary: #ffcc70;
+  /* confident citrus — modern pediatrics (not pastel) */
+  --canvas: #F6F5F0;
+  --line: #E4E2DA;
+  --signal: #C8541F;
+  --signal-2: #E97419;
 }
 [data-vertical="vet"] {
-  --brand-primary: #2f6a4f;
-  --brand-secondary: #d4a373;
+  /* forest moss — vet/animal-health 2026 */
+  --canvas: #F2F2EC;
+  --line: #DCDED2;
+  --signal: #2A3F2A;
+  --signal-2: #4A6741;
 }
 [data-vertical="physio"] {
-  --brand-primary: #2563a6;
-  --brand-secondary: #f4a261;
+  /* sport-tech signal blue — Sword Health / Hinge Health family */
+  --canvas: #F4F4F1;
+  --line: #DFE0DA;
+  --signal: #0F3A66;
+  --signal-2: #2169B5;
 }
 [data-vertical="cosmetic"] {
-  --brand-primary: #8b5cf6;
-  --brand-secondary: #f4a6c7;
+  /* aesthetic-clinic graphite — contemporary, not lavender */
+  --canvas: #F2F1ED;
+  --line: #DBD9D2;
+  --signal: #1A1A1F;
+  --signal-2: #6E5F4E;
 }
 [data-vertical="eye"] {
-  --brand-primary: #1e88a8;
-  --brand-secondary: #f4c95d;
+  /* clarity teal — optics family */
+  --canvas: #F4F4F0;
+  --line: #DDDED7;
+  --signal: #0C4250;
+  --signal-2: #1A8092;
 }
 [data-vertical="ent"] {
-  --brand-primary: #b56576;
-  --brand-secondary: #e9c46a;
+  /* warm clinical brick */
+  --canvas: #F4F2EC;
+  --line: #E2DED2;
+  --signal: #7B2E2A;
+  --signal-2: #B05B4B;
 }
 [data-vertical="fertility"] {
-  --brand-primary: #a06cd5;
-  --brand-secondary: #ffb4a2;
+  /* Maven / Tia family — confident plum, NOT lavender pink */
+  --canvas: #F3F1EE;
+  --line: #DEDAD2;
+  --signal: #4B2542;
+  --signal-2: #8A4570;
 }
 [data-vertical="wellness"] {
-  --brand-primary: #6a994e;
-  --brand-secondary: #f2cc8f;
+  /* Function Health / Levels family — deep oxblood */
+  --canvas: #F4F2EC;
+  --line: #E0DCD2;
+  --signal: #5A1A18;
+  --signal-2: #9A3530;
 }
+
+/* ============================================================
+   Base
+   ============================================================ */
 
 html {
   scroll-behavior: smooth;
@@ -75,94 +126,150 @@ html {
 }
 
 body {
-  background: var(--surface);
+  background: var(--canvas);
   color: var(--ink);
   font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system,
     BlinkMacSystemFont, sans-serif;
-  font-feature-settings: "ss01", "cv11";
+  font-feature-settings: "ss01", "cv11", "tnum";
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-serif), Georgia, serif;
+::selection { background: var(--ink); color: var(--canvas); }
+
+/* Display type — Instrument Serif only for the largest moments.
+   Most h2/h3 stay in the body sans for clinical-credible hierarchy. */
+.display {
+  font-family: var(--font-display), Georgia, serif;
   letter-spacing: -0.02em;
+  font-weight: 400;
+  font-style: normal;
+}
+.display-italic {
+  font-family: var(--font-display), Georgia, serif;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  font-style: italic;
+}
+.mono {
+  font-family: var(--font-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-feature-settings: "tnum", "zero";
+}
+.eyebrow {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--ink-mute);
 }
 
-/* Focus ring (a11y) */
+/* Focus ring (a11y) — clinical, sharp */
 :focus-visible {
-  outline: 3px solid var(--brand-secondary);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
-  border-radius: 6px;
+  border-radius: 2px;
 }
 
-/* Grain overlay (used by hero bg) */
-.grain::after {
-  content: "";
+/* ============================================================
+   Signature motion: cursor-influenced ambient field on hero
+   Reference: One Medical / Forward / Function Health hero patterns
+   Uses CSS @property for GPU-friendly cursor-mapped gradient.
+   ============================================================ */
+
+@property --field-x {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --field-y {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 35%;
+}
+@property --field-strength {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 22%;
+}
+
+.field {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.06;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
-}
-
-/* Mesh gradient drift */
-@property --mesh-x {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 30%;
-}
-@property --mesh-y {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 30%;
-}
-@keyframes mesh-drift {
-  0%   { --mesh-x: 25%; --mesh-y: 30%; }
-  50%  { --mesh-x: 70%; --mesh-y: 55%; }
-  100% { --mesh-x: 25%; --mesh-y: 30%; }
-}
-.mesh-bg {
   background:
-    radial-gradient(60% 60% at var(--mesh-x) var(--mesh-y), color-mix(in oklab, var(--brand-primary) 22%, transparent), transparent 70%),
-    radial-gradient(40% 40% at 80% 20%, color-mix(in oklab, var(--brand-secondary) 28%, transparent), transparent 70%),
-    var(--surface);
-  animation: mesh-drift 30s linear infinite;
+    radial-gradient(
+      36rem 32rem at var(--field-x) var(--field-y),
+      color-mix(in oklab, var(--signal) var(--field-strength), transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      28rem 26rem at calc(100% - var(--field-x)) calc(100% - var(--field-y) + 20%),
+      color-mix(in oklab, var(--signal-2) 12%, transparent),
+      transparent 70%
+    );
+  transition: --field-x 600ms var(--ease-out-clinical),
+              --field-y 600ms var(--ease-out-clinical);
 }
 
-/* Marquee */
-@keyframes scroll-x {
+@keyframes field-drift {
+  0%   { --field-x: 35%; --field-y: 30%; }
+  50%  { --field-x: 65%; --field-y: 55%; }
+  100% { --field-x: 35%; --field-y: 30%; }
+}
+.field.idle { animation: field-drift 24s ease-in-out infinite; }
+
+/* Marquee (trust bar) */
+@keyframes track {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
 }
-.marquee-track {
-  animation: scroll-x 35s linear infinite;
+.track {
+  animation: track 60s linear infinite;
 }
-.marquee:hover .marquee-track {
+.marquee:hover .track {
   animation-play-state: paused;
 }
 
-/* Conic border for featured pricing card */
-@keyframes spin-slow {
-  to { transform: rotate(360deg); }
+/* Word-by-word headline mask reveal (signature hero move) */
+@keyframes word-up {
+  from { transform: translateY(110%); }
+  to   { transform: translateY(0); }
 }
-.conic-border::before {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  border-radius: inherit;
-  background: conic-gradient(from 0deg, var(--brand-primary), var(--brand-secondary), var(--brand-primary));
-  z-index: -1;
-  animation: spin-slow 4s linear infinite;
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.word-mask > span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: word-up 0.85s var(--ease-out-clinical) forwards;
 }
 
-/* Subtle float for hero floating cards */
-@keyframes float-y {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-6px); }
+/* Hairline divider helpers */
+.hairline-t { border-top: 1px solid var(--line); }
+.hairline-b { border-bottom: 1px solid var(--line); }
+
+/* Tile (sharp-cornered, hairline-bordered) — the universal panel */
+.tile {
+  background: var(--paper-tile);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-tile);
 }
-.float-y { animation: float-y 6s ease-in-out infinite; }
+.tile-canvas {
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-tile);
+}
+
+/* Number ticker style for stats — large, light-weight, no shadow */
+.ticker {
+  font-family: var(--font-display), Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
 
 /* Reduced motion: kill all infinite anims */
 @media (prefers-reduced-motion: reduce) {
@@ -172,7 +279,8 @@ h1, h2, h3, h4 {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .mesh-bg, .marquee-track, .float-y, .conic-border::before { animation: none !important; }
+  .track, .field.idle { animation: none !important; }
+  .word-mask > span { transform: translateY(0) !important; animation: none !important; }
 }
 
 /* Skip link */
@@ -186,7 +294,11 @@ h1, h2, h3, h4 {
   top: 12px;
   z-index: 100;
   background: var(--ink);
-  color: var(--surface);
+  color: var(--canvas);
   padding: 10px 14px;
-  border-radius: 8px;
+  border-radius: 2px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }

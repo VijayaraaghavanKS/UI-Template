@@ -8,25 +8,27 @@ export function TrustBar({ clinic }: { clinic: ClinicContent }) {
   const doubled = [...items, ...items];
 
   return (
-    <section className="border-y border-[var(--ink)]/5 bg-white/60 py-10">
+    <section className="hairline-t hairline-b bg-[var(--canvas)] py-8">
       <Container>
-        <p className="mb-6 text-center text-xs uppercase tracking-[0.18em] text-[var(--ink-muted)]">
-          Insurance accepted · Accredited & trusted
-        </p>
+        <div className="mb-5 flex items-baseline justify-between">
+          <p className="eyebrow">Insurance and accreditation</p>
+          <p className="eyebrow text-[var(--ink-mute)]/70">
+            Verified at the desk before your first visit
+          </p>
+        </div>
         <div className="marquee relative overflow-hidden" aria-hidden>
-          <div className="marquee-track flex w-max gap-12 whitespace-nowrap">
+          <div className="track flex w-max gap-10 whitespace-nowrap">
             {doubled.map((label, i) => (
               <span
                 key={i}
-                className="text-lg font-serif text-[var(--ink)]/40 transition-colors hover:text-[var(--ink)]/80"
+                className="mono text-[0.78rem] uppercase tracking-[0.12em] text-[var(--ink-mute)] transition-colors hover:text-[var(--ink)]"
               >
                 {label}
               </span>
             ))}
           </div>
-          {/* Edge fades */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-white/80 to-transparent" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-white/80 to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-[var(--canvas)] to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[var(--canvas)] to-transparent" />
         </div>
       </Container>
     </section>

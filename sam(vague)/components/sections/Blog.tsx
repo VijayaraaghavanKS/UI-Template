@@ -1,34 +1,45 @@
 "use client";
 
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/Reveal";
 import type { ClinicContent } from "@/lib/content";
 
 export function Blog({ clinic }: { clinic: ClinicContent }) {
   return (
-    <section id="blog" className="bg-white/60 py-24 md:py-32">
+    <section id="blog" className="py-24 md:py-32">
       <Container>
-        <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-xl">
-            <p className="mb-3 text-xs uppercase tracking-[0.18em] text-[var(--brand-primary)]">
-              From the clinic
-            </p>
-            <h2 className="font-serif text-4xl leading-[1.05] md:text-5xl">
-              Honest, short reads.
+        <Reveal className="mb-12 grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:items-end">
+          <div>
+            <p className="eyebrow mb-4">11 / From the clinic</p>
+            <h2 className="display text-[clamp(2.25rem,4.2vw,3.75rem)] leading-[1.02] tracking-tight">
+              Short reads,
+              <br />
+              <span className="display-italic text-[var(--signal)]">
+                written by dentists.
+              </span>
             </h2>
           </div>
-          <a href="#" className="text-sm font-medium underline-offset-4 hover:underline">
-            All articles →
-          </a>
+          <div className="flex items-end justify-between lg:max-w-md">
+            <p className="text-[1.02rem] leading-relaxed text-[var(--ink-2)]">
+              No SEO listicles. Each post is written by a dentist who treats the topic weekly, edited for length, signed by the author.
+            </p>
+            <a
+              href="#"
+              className="mono inline-flex flex-none items-center gap-1.5 text-[0.78rem] uppercase tracking-[0.12em] text-[var(--ink)] hover:text-[var(--signal)]"
+            >
+              All articles <ArrowUpRight size={14} />
+            </a>
+          </div>
         </Reveal>
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-0 border-t border-l border-[var(--line)] md:grid-cols-3">
           {clinic.blog.map((post, i) => (
-            <Reveal key={post.slug} delay={i * 0.08}>
+            <Reveal key={post.slug} delay={i * 0.06}>
               <a
                 href={`#blog-${post.slug}`}
-                className="group block overflow-hidden rounded-[var(--radius-card)] bg-white shadow-[var(--shadow-soft)]"
+                className="group flex h-full flex-col border-r border-b border-[var(--line)] bg-[var(--paper-tile)] transition-colors hover:bg-[var(--canvas)]"
               >
                 <div className="relative aspect-[16/11] overflow-hidden">
                   <Image
@@ -36,17 +47,25 @@ export function Blog({ clinic }: { clinic: ClinicContent }) {
                     alt={post.title}
                     fill
                     sizes="(min-width:768px) 30vw, 90vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                   />
                 </div>
-                <div className="p-5">
-                  <p className="text-xs text-[var(--ink-muted)]">{post.minutes} min read</p>
-                  <h3 className="mt-2 font-serif text-xl">
-                    <span className="bg-gradient-to-r from-current to-current bg-[length:0_1px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_1px]">
-                      {post.title}
-                    </span>
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex items-baseline justify-between">
+                    <p className="mono text-[0.7rem] uppercase tracking-[0.14em] text-[var(--ink-mute)]">
+                      {String(i + 1).padStart(2, "0")} · {post.minutes} min read
+                    </p>
+                    <ArrowUpRight
+                      size={14}
+                      className="text-[var(--ink-mute)] transition-all duration-200 group-hover:text-[var(--ink)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </div>
+                  <h3 className="display mt-4 text-[1.4rem] leading-[1.1] tracking-tight">
+                    {post.title}
                   </h3>
-                  <p className="mt-2 text-sm text-[var(--ink-muted)]">{post.excerpt}</p>
+                  <p className="mt-3 text-[0.9rem] leading-relaxed text-[var(--ink-mute)]">
+                    {post.excerpt}
+                  </p>
                 </div>
               </a>
             </Reveal>

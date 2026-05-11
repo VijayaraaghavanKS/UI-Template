@@ -21,15 +21,15 @@ export function BackToTop() {
     <AnimatePresence>
       {show && (
         <motion.button
-          initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: 40 }}
-          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 8 }}
+          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-24 right-5 z-50 grid h-11 w-11 place-items-center rounded-full bg-[var(--ink)] text-white shadow-lg hover:scale-105 transition-transform md:bottom-6"
+          className="fixed bottom-24 right-5 z-50 grid h-10 w-10 place-items-center rounded-[2px] border border-[var(--ink)] bg-[var(--canvas)] text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--canvas)] transition-colors md:bottom-6"
           aria-label="Back to top"
         >
-          <ArrowUp size={18} />
+          <ArrowUp size={16} strokeWidth={1.6} />
         </motion.button>
       )}
     </AnimatePresence>

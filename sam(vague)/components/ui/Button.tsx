@@ -7,19 +7,20 @@ type Size = "md" | "lg";
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-[var(--brand-primary)] text-white hover:brightness-110 shadow-[var(--shadow-soft)]",
+    "bg-[var(--ink)] text-[var(--canvas)] hover:bg-[var(--signal)] border border-[var(--ink)] hover:border-[var(--signal)]",
   secondary:
-    "bg-white text-[var(--ink)] border border-[var(--ink)]/15 hover:border-[var(--ink)]/40",
-  ghost: "bg-transparent text-[var(--ink)] hover:bg-[var(--ink)]/5",
+    "bg-[var(--paper-tile)] text-[var(--ink)] border border-[var(--line)] hover:border-[var(--ink)]",
+  ghost:
+    "bg-transparent text-[var(--ink)] border border-transparent hover:border-[var(--line)]",
 };
 
 const sizeClasses: Record<Size, string> = {
-  md: "px-5 py-2.5 text-[0.95rem]",
-  lg: "px-7 py-3.5 text-base",
+  md: "px-5 py-2.5 text-[0.9rem]",
+  lg: "px-7 py-3.5 text-[0.95rem]",
 };
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-[transform,filter,background-color,border-color] duration-200 active:scale-[0.98]";
+  "inline-flex items-center justify-center gap-2 rounded-[2px] font-medium tracking-tight transition-colors duration-200 active:translate-y-[1px] focus-visible:outline-2";
 
 type CommonProps = { variant?: Variant; size?: Size; className?: string };
 

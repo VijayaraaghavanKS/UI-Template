@@ -5,32 +5,28 @@ import type { ClinicContent } from "@/lib/content";
 
 export function Footer({ clinic }: { clinic: ClinicContent }) {
   return (
-    <footer className="relative bg-[var(--surface)] pt-20">
-      <svg
-        className="absolute -top-px left-0 w-full"
-        viewBox="0 0 1200 60"
-        preserveAspectRatio="none"
-        aria-hidden
-      >
-        <path
-          d="M0 30 Q300 0 600 30 T1200 30 V60 H0 Z"
-          fill="var(--surface)"
-        />
-      </svg>
-
-      <Container className="grid gap-10 pb-12 md:grid-cols-2 lg:grid-cols-5">
+    <footer className="bg-[var(--canvas)] pt-20 hairline-t">
+      <Container className="grid gap-12 pb-12 md:grid-cols-2 lg:grid-cols-5">
         <div className="lg:col-span-2">
-          <p className="font-serif text-2xl">{clinic.name}</p>
-          <p className="mt-3 max-w-sm text-sm text-[var(--ink-muted)]">{clinic.tagline}</p>
-          <div className="mt-5 flex gap-3">
+          <div className="flex items-center gap-2.5">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden>
+              <rect x="0.5" y="0.5" width="27" height="27" rx="2" stroke="currentColor" />
+              <path d="M7 7 L14 21 L21 7" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" />
+            </svg>
+            <p className="text-[1rem] font-medium tracking-tight">{clinic.name}</p>
+          </div>
+          <p className="mt-4 max-w-sm text-[0.92rem] leading-relaxed text-[var(--ink-2)]">
+            {clinic.tagline}
+          </p>
+          <div className="mt-6 flex gap-2">
             {clinic.social.map((s) => (
               <a
                 key={s.label}
                 href={s.href}
                 aria-label={s.label}
-                className="grid h-9 w-9 place-items-center rounded-full bg-white text-[var(--ink)]/70 transition-transform hover:scale-110 hover:text-[var(--ink)] shadow-[var(--shadow-soft)]"
+                className="grid h-9 w-9 place-items-center border border-[var(--line)] bg-[var(--paper-tile)] text-[var(--ink-2)] transition-colors hover:bg-[var(--ink)] hover:text-[var(--canvas)] hover:border-[var(--ink)]"
               >
-                <span className="text-xs font-bold">{s.label[0]}</span>
+                <span className="mono text-[0.72rem] font-medium">{s.label[0]}</span>
               </a>
             ))}
           </div>
@@ -38,8 +34,8 @@ export function Footer({ clinic }: { clinic: ClinicContent }) {
 
         <FooterCol title="Visit">
           <li>{clinic.address}</li>
-          <li>{clinic.phone}</li>
-          <li>{clinic.email}</li>
+          <li className="mono text-[0.82rem]">{clinic.phone}</li>
+          <li className="mono text-[0.82rem]">{clinic.email}</li>
         </FooterCol>
 
         <FooterCol title="Services">
@@ -61,12 +57,14 @@ export function Footer({ clinic }: { clinic: ClinicContent }) {
         </FooterCol>
       </Container>
 
-      <div className="border-t border-[var(--ink)]/8">
-        <Container className="flex flex-col items-center justify-between gap-3 py-6 text-xs text-[var(--ink-muted)] md:flex-row">
-          <p>© {new Date().getFullYear()} {clinic.name}. All rights reserved.</p>
-          <ul className="flex gap-5">
+      <div className="border-t border-[var(--line)]">
+        <Container className="flex flex-col items-start justify-between gap-3 py-6 text-[0.78rem] text-[var(--ink-mute)] md:flex-row md:items-center">
+          <p className="mono uppercase tracking-[0.12em]">
+            © {new Date().getFullYear()} {clinic.name}. All rights reserved.
+          </p>
+          <ul className="mono flex gap-5 uppercase tracking-[0.12em]">
             <li><a href="#privacy" className="hover:text-[var(--ink)]">Privacy</a></li>
-            <li><a href="#hipaa" className="hover:text-[var(--ink)]">HIPAA Notice</a></li>
+            <li><a href="#hipaa" className="hover:text-[var(--ink)]">HIPAA</a></li>
             <li><a href="#accessibility" className="hover:text-[var(--ink)]">Accessibility</a></li>
             <li><a href="#sitemap" className="hover:text-[var(--ink)]">Sitemap</a></li>
           </ul>
@@ -79,10 +77,8 @@ export function Footer({ clinic }: { clinic: ClinicContent }) {
 function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-[var(--ink-muted)]">
-        {title}
-      </p>
-      <ul className="space-y-2 text-sm text-[var(--ink-muted)]">{children}</ul>
+      <p className="eyebrow mb-4">{title}</p>
+      <ul className="space-y-2.5 text-[0.9rem] text-[var(--ink-2)]">{children}</ul>
     </div>
   );
 }

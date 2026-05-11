@@ -7,9 +7,18 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/Reveal";
 
 const photos = [
-  "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=900&q=80",
-  "https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=900&q=80",
-  "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=900&q=80",
+  {
+    src: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=900&q=80",
+    caption: "Operatory 02",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=900&q=80",
+    caption: "Reception",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=900&q=80",
+    caption: "Sterilization",
+  },
 ];
 
 export function About() {
@@ -19,75 +28,90 @@ export function About() {
     target: ref,
     offset: ["start end", "end start"],
   });
-  const y0 = useTransform(scrollYProgress, [0, 1], [-40, 40]);
-  const y1 = useTransform(scrollYProgress, [0, 1], [0, 0]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [40, -40]);
+  const y0 = useTransform(scrollYProgress, [0, 1], [-30, 30]);
+  const y1 = useTransform(scrollYProgress, [0, 1], [10, -10]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [30, -30]);
 
   return (
     <section id="about" ref={ref} className="py-24 md:py-32">
-      <Container className="grid gap-14 lg:grid-cols-2 lg:items-center">
+      <Container className="grid gap-16 lg:grid-cols-[1fr_1fr] lg:items-center">
         <div>
           <Reveal>
-            <p className="mb-3 text-xs uppercase tracking-[0.18em] text-[var(--brand-primary)]">
-              About the practice
-            </p>
-            <h2 className="font-serif text-4xl leading-[1.05] md:text-5xl">
-              A clinic that feels{" "}
-              <span className="relative inline-block">
-                like home.
-                <svg
-                  className="absolute -bottom-2 left-0 w-full"
-                  height="10"
-                  viewBox="0 0 200 10"
-                  fill="none"
-                  aria-hidden
-                >
-                  <motion.path
-                    d="M2 6 C 50 -2, 150 12, 198 4"
-                    stroke="var(--brand-secondary)"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    initial={{ pathLength: 0 }}
-                    whileInView={{ pathLength: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                  />
-                </svg>
+            <p className="eyebrow mb-4">03 / The practice</p>
+            <h2 className="display text-[clamp(2.25rem,4.2vw,3.75rem)] leading-[1.02] tracking-tight">
+              Family-run.
+              <br />
+              <span className="display-italic text-[var(--signal)]">
+                Continuity matters.
               </span>
             </h2>
-            <p className="mt-5 text-lg text-[var(--ink-muted)]">
-              We're a family-run practice that's been serving our neighborhood for
-              almost two decades. Same dentists, same hygienists, same calm rooms —
-              the kind of continuity that makes good dentistry possible.
-            </p>
-            <p className="mt-4 text-lg text-[var(--ink-muted)]">
-              No upselling. No fear tactics. Just a clear plan, fair pricing, and
-              the time to answer every question.
-            </p>
+            <div className="mt-8 space-y-5 text-[1.02rem] leading-relaxed text-[var(--ink-2)]">
+              <p>
+                Same dentists, same hygienists, same operatories for eighteen years.
+                Continuity is how we catch the cracked molar before it becomes a root
+                canal, and how we keep your file accurate when something changes.
+              </p>
+              <p>
+                No upselling. No fear tactics. A written treatment plan with itemized
+                cost before any drill turns on. If we cannot do something better than
+                a specialist, we will say so and refer out.
+              </p>
+            </div>
+
+            {/* Credential strip — clinical, mono, factual */}
+            <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-5 border-t border-[var(--line)] pt-6">
+              <div>
+                <dt className="eyebrow">Certifications</dt>
+                <dd className="mt-1.5 text-[0.95rem] text-[var(--ink)]">
+                  ADA, AGD, OSAP
+                </dd>
+              </div>
+              <div>
+                <dt className="eyebrow">Sterilization</dt>
+                <dd className="mt-1.5 text-[0.95rem] text-[var(--ink)]">
+                  CDC + OSHA verified
+                </dd>
+              </div>
+              <div>
+                <dt className="eyebrow">Languages</dt>
+                <dd className="mt-1.5 text-[0.95rem] text-[var(--ink)]">
+                  EN · ES · ZH · HI
+                </dd>
+              </div>
+              <div>
+                <dt className="eyebrow">Emergency line</dt>
+                <dd className="mt-1.5 text-[0.95rem] mono text-[var(--ink)]">
+                  24 / 7
+                </dd>
+              </div>
+            </dl>
           </Reveal>
         </div>
 
-        <div className="relative h-[460px] md:h-[560px]">
-          {photos.map((src, i) => {
+        <div className="relative h-[460px] md:h-[600px]">
+          {photos.map((p, i) => {
             const y = [y0, y1, y2][i];
             const positions = [
-              "top-0 left-0 w-[58%] h-[55%]",
-              "top-[18%] right-0 w-[55%] h-[55%]",
-              "bottom-0 left-[12%] w-[60%] h-[45%]",
+              "top-0 left-0 w-[60%] h-[52%]",
+              "top-[16%] right-0 w-[52%] h-[52%]",
+              "bottom-0 left-[10%] w-[58%] h-[44%]",
             ];
             return (
               <motion.div
                 key={i}
                 style={reduce ? undefined : { y }}
-                className={`absolute overflow-hidden rounded-2xl shadow-[var(--shadow-soft)] ${positions[i]}`}
+                className={`absolute overflow-hidden rounded-[var(--radius-tile)] border border-[var(--line)] ${positions[i]}`}
               >
                 <Image
-                  src={src}
-                  alt=""
+                  src={p.src}
+                  alt={p.caption}
                   fill
                   sizes="(min-width: 1024px) 30vw, 60vw"
                   className="object-cover"
                 />
+                <span className="mono absolute left-2 bottom-2 rounded-[2px] bg-[var(--ink)]/80 px-2 py-1 text-[0.65rem] uppercase tracking-[0.12em] text-[var(--canvas)]">
+                  {p.caption}
+                </span>
               </motion.div>
             );
           })}

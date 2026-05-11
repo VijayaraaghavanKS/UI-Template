@@ -17,12 +17,12 @@ function Counter({ to, format }: { to: number; format?: (n: number) => string })
       setVal(to);
       return;
     }
-    const duration = 1400;
+    const duration = 1600;
     const start = performance.now();
     let raf = 0;
     const tick = (t: number) => {
       const p = Math.min(1, (t - start) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
+      const eased = 1 - Math.pow(1 - p, 4);
       setVal(Math.round(to * eased));
       if (p < 1) raf = requestAnimationFrame(tick);
     };
@@ -35,35 +35,34 @@ function Counter({ to, format }: { to: number; format?: (n: number) => string })
 
 export function Stats({ clinic }: { clinic: ClinicContent }) {
   const tiles = [
-    { label: "Years in practice", value: clinic.stats.yearsPractice },
-    { label: "Patients served", value: clinic.stats.patients },
-    { label: "Procedures performed", value: clinic.stats.procedures },
-    { label: "Google rating", value: clinic.stats.rating, isRating: true },
+    { label: "Years in practice", value: clinic.stats.yearsPractice, suffix: "" },
+    { label: "Active patients", value: clinic.stats.patients, suffix: "+" },
+    { label: "Procedures completed", value: clinic.stats.procedures, suffix: "+" },
+    { label: "Google rating", value: clinic.stats.rating, isRating: true, suffix: "" },
   ];
 
   return (
-    <section className="bg-[var(--ink)] py-20 text-white">
+    <section className="bg-[var(--ink)] py-20 text-[var(--canvas)] md:py-24">
       <Container>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <p className="eyebrow mb-10 text-[var(--canvas)]/60">02 / By the numbers</p>
+        <div className="grid gap-0 border-t border-[var(--canvas)]/15 sm:grid-cols-2 lg:grid-cols-4">
           {tiles.map((t, i) => (
             <motion.div
               key={t.label}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6, delay: i * 0.08 }}
-              className="relative rounded-[var(--radius-card)] border border-white/10 p-7"
+              transition={{ duration: 0.5, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+              className="border-[var(--canvas)]/15 px-1 py-8 sm:px-6 sm:[&:nth-child(2n)]:border-l lg:[&:not(:nth-child(4n+1))]:border-l border-b"
             >
-              <p className="font-serif text-5xl tracking-tight md:text-6xl">
+              <p className="ticker text-[clamp(2.75rem,5.5vw,4.5rem)]">
                 <Counter
                   to={t.isRating ? Math.round(t.value * 10) : t.value}
-                  format={
-                    t.isRating ? (n) => (n / 10).toFixed(1) : undefined
-                  }
+                  format={t.isRating ? (n) => (n / 10).toFixed(1) : undefined}
                 />
-                {!t.isRating && t.value >= 1000 ? "+" : ""}
+                <span className="text-[var(--canvas)]/40">{t.suffix}</span>
               </p>
-              <p className="mt-2 text-sm text-white/70">{t.label}</p>
+              <p className="mt-3 text-[0.82rem] text-[var(--canvas)]/60">{t.label}</p>
             </motion.div>
           ))}
         </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { clinic } from "@/lib/content";
 import { buildMedicalBusinessJsonLd } from "@/lib/seo";
 import "./globals.css";
@@ -8,12 +8,22 @@ const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
+  weight: ["400", "500", "600"],
 });
 
-const fraunces = Fraunces({
+const instrument = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-instrument",
   display: "swap",
+  weight: ["400"],
+  style: ["normal", "italic"],
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
+  display: "swap",
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -38,7 +48,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-vertical={clinic.vertical}
-      className={`${inter.variable} ${fraunces.variable}`}
+      className={`${inter.variable} ${instrument.variable} ${jetbrains.variable}`}
     >
       <body>
         <a href="#main" className="skip-link">

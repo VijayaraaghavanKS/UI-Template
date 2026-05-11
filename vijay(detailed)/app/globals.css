@@ -3,81 +3,86 @@
 @tailwind utilities;
 
 :root {
-  --cream: #faf6f0;
-  --ink: #1f1b16;
-  --terracotta: #c75d3c;
-  --sage: #8b9d7e;
+  --ember: #15110D;
+  --ember-deep: #0B0907;
+  --lacquer: #1F1A14;
+  --mantle: #2A241D;
+  --glow: #3B3128;
+  --ivory: #EDE5D2;
+  --ivory-muted: #B8AC95;
+  --ivory-quiet: #7A715F;
+  --saffron: #E5A24A;
+  --saffron-warm: #D8923B;
+  --saffron-quiet: #9C6B30;
+  --chilli: #C25C2E;
+  --chilli-deep: #8F3F1E;
 }
 
 html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: var(--ember);
 }
 
 body {
-  background-color: var(--cream);
-  color: var(--ink);
+  background-color: var(--ember);
+  color: var(--ivory);
   font-family: var(--font-inter), system-ui, sans-serif;
-  line-height: 1.7;
+  line-height: 1.65;
+  font-feature-settings: "ss01";
 }
 
 ::selection {
-  background-color: rgba(199, 93, 60, 0.25);
-  color: var(--ink);
+  background-color: rgba(229, 162, 74, 0.35);
+  color: var(--ivory);
 }
 
 .font-display {
-  font-family: var(--font-fraunces), Georgia, serif;
-  font-feature-settings: "ss01", "ss02";
+  font-family: var(--font-instrument), Georgia, serif;
 }
 
+/* Editorial display scale — Instrument Serif loves to be set huge with tight tracking. */
 .heading-xl {
-  font-family: var(--font-fraunces), Georgia, serif;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
-  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-family: var(--font-instrument), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 0.96;
+  font-size: clamp(3rem, 9vw, 7.5rem);
 }
 
 .heading-lg {
-  font-family: var(--font-fraunces), Georgia, serif;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  line-height: 1.1;
-  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-family: var(--font-instrument), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
 }
 
 .heading-md {
-  font-family: var(--font-fraunces), Georgia, serif;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-family: var(--font-instrument), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
 }
 
 .eyebrow {
   font-family: var(--font-inter), system-ui, sans-serif;
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
+  font-size: 0.6875rem;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   font-weight: 500;
 }
 
-.grain-overlay::after {
-  content: "";
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.10 0 0 0 0 0.08 0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
-  background-size: 220px 220px;
-  opacity: 0.08;
-  mix-blend-mode: multiply;
-  z-index: 1;
+.hairline {
+  height: 1px;
+  background-color: rgba(237, 229, 210, 0.14);
 }
 
-.cream-map {
-  filter: sepia(0.35) hue-rotate(-10deg) saturate(0.85) brightness(0.98) contrast(0.95);
+/* Map iframe tinting for dark canvas. */
+.dark-map {
+  filter: invert(0.92) hue-rotate(180deg) brightness(0.96) contrast(0.92) saturate(0.7);
 }
 
 /* Hide scrollbar utility */
@@ -87,3 +92,19 @@ body {
 /* Snap utilities */
 .snap-x-mandatory { scroll-snap-type: x mandatory; }
 .snap-start { scroll-snap-align: start; }
+
+/* Reduced-motion: kill all transforms-as-feel, keep fades. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus ring on dark canvas — keep the saffron edge visible. */
+*:focus-visible {
+  outline: 2px solid var(--saffron);
+  outline-offset: 3px;
+}

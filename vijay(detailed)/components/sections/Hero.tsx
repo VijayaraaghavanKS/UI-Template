@@ -3,9 +3,35 @@
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { ChevronDown } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn, EASE } from "@/lib/utils";
+
+// Tonight's plates — used in the hero subhead and the menu.
+// Data lives at the top of the file per project convention.
+const hero = {
+  eyebrow: "Bengaluru · 2014",
+  // Word-by-word reveal. Italic words flagged with i:true.
+  headline: [
+    { text: "Tonight,", i: false },
+    { text: "the", i: true },
+    { text: "bungalow", i: false },
+    { text: "opens", i: true },
+    { text: "at", i: false },
+    { text: "six", i: true },
+    { text: "thirty.", i: true },
+  ],
+  sub:
+    "Goan pork vindaloo. Kerala fish moilee. Charred Nilgiri lamb over jowar roti. The May menu, the way Lavelle Road has eaten it for ten years.",
+  // Hero photography — full-bleed candlelit dining room.
+  image:
+    "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2400&q=85",
+  alt: "A dining room at dusk, candles low, a single bowl on the pass",
+};
+
+const wordVariant = {
+  hidden: { opacity: 0, y: 28 },
+  visible: { opacity: 1, y: 0 },
+};
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -13,20 +39,23 @@ export function Hero() {
     target: ref,
     offset: ["start start", "end start"],
   });
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
-  const overlayOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.4]);
+  // Signature move: scroll-driven ken-burns. 1 -> 1.12 scale + 14% y-drift.
+  // Easing through framer-motion's default (linear, mapped) — visible but not greedy.
+  const scale = useTransform(scrollYProgress, [0, 1], [1.04, 1.14]);
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
+  const veilOpacity = useTransform(scrollYProgress, [0, 1], [0.85, 0.35]);
+  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "-8%"]);
 
   return (
     <section
       id="top"
       ref={ref}
-      className="relative h-[100svh] min-h-[640px] w-full overflow-hidden"
+      className="relative h-[100svh] min-h-[680px] w-full overflow-hidden bg-ember-deep"
     >
-      <motion.div style={{ scale, y }} className="absolute inset-0">
+      <motion.div style={{ scale, y }} className="absolute inset-0 will-change-transform">
         <Image
-          src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=2400&q=80"
-          alt="A moody plated tasting dish"
+          src={hero.image}
+          alt={hero.alt}
           fill
           priority
           sizes="100vw"
@@ -34,79 +63,96 @@ export function Hero() {
         />
       </motion.div>
 
+      {/* Two-layer veil — radial vignette over the corners + gradient lift from the bottom. */}
       <motion.div
-        style={{ opacity: overlayOpacity }}
-        className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/40 to-ink/10"
+        style={{ opacity: veilOpacity }}
+        aria-hidden
+        className="absolute inset-0 bg-[radial-gradient(circle_at_70%_35%,transparent_0%,rgba(11,9,7,0.85)_75%)]"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-ink/40 to-transparent" />
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-gradient-to-t from-ember-deep via-ember-deep/70 to-transparent"
+      />
 
-      <div className="relative z-10 h-full flex flex-col justify-end pb-24 md:pb-32 px-5 sm:px-8 lg:px-16">
-        <div className="max-w-3xl">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: EASE, delay: 0.2 }}
-            className="eyebrow text-cream/85 mb-5 md:mb-7"
+      <motion.div
+        style={{ y: contentY }}
+        className="relative z-10 h-full flex flex-col justify-end pb-20 md:pb-28 px-5 sm:px-10 lg:px-20 max-w-[1400px] mx-auto"
+      >
+        <motion.div
+          initial={{ opacity: 0, x: -8 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.9, ease: EASE, delay: 0.15 }}
+          className="flex items-center gap-3 mb-6 md:mb-8"
+        >
+          <span className="block h-px w-10 bg-saffron" />
+          <span className="eyebrow text-saffron">{hero.eyebrow}</span>
+        </motion.div>
+
+        <motion.h1
+          initial="hidden"
+          animate="visible"
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.085, delayChildren: 0.25 } },
+          }}
+          className="heading-xl text-ivory max-w-[18ch] flex flex-wrap gap-x-[0.28em] gap-y-1"
+        >
+          {hero.headline.map((w, idx) => (
+            <span key={idx} className="overflow-hidden inline-block leading-[0.96]">
+              <motion.span
+                variants={wordVariant}
+                transition={{ duration: 0.95, ease: EASE }}
+                className={cn(
+                  "inline-block",
+                  w.i && "italic text-saffron font-display"
+                )}
+              >
+                {w.text}
+              </motion.span>
+            </span>
+          ))}
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: EASE, delay: 1.1 }}
+          className="mt-8 md:mt-10 max-w-xl text-ivory-muted text-base md:text-lg leading-[1.7]"
+        >
+          {hero.sub}
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: EASE, delay: 1.3 }}
+          className="mt-10 md:mt-14 flex flex-col sm:flex-row gap-3 sm:gap-4"
+        >
+          <a
+            href="#reserve"
+            className={cn(buttonVariants({ variant: "primary", size: "lg" }))}
           >
-            Est. 2014 · Bengaluru
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, ease: EASE, delay: 0.35 }}
-            className="heading-xl text-cream max-w-[14ch]"
+            Hold a table
+          </a>
+          <a
+            href="#menu"
+            className={cn(buttonVariants({ variant: "ghost", size: "lg" }))}
           >
-            Slow food, <span className="italic font-normal text-terracotta-soft">told</span> in three courses.
-          </motion.h1>
+            Read tonight&apos;s menu
+          </a>
+        </motion.div>
+      </motion.div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: EASE, delay: 0.6 }}
-            className="mt-6 md:mt-8 max-w-xl text-cream/85 text-base md:text-lg leading-relaxed"
-          >
-            A neighbourhood kitchen plating seasonal Indian cooking with patience,
-            heat, and a quiet point of view. Open six evenings a week.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: EASE, delay: 0.8 }}
-            className="mt-9 md:mt-12 flex flex-col sm:flex-row gap-3 sm:gap-4"
-          >
-            <a
-              href="#reserve"
-              className={cn(buttonVariants({ variant: "primary", size: "lg" }))}
-            >
-              Reserve a table
-            </a>
-            <a
-              href="#menu"
-              className={cn(buttonVariants({ variant: "ghostLight", size: "lg" }))}
-            >
-              View the menu
-            </a>
-          </motion.div>
-        </div>
-      </div>
-
-      <motion.a
-        href="#about"
+      {/* Bottom rule — small saffron tick + label, replaces chevron bounce. */}
+      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1, ease: EASE, delay: 1.4 }}
-        className="absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-cream/70 hover:text-cream transition-colors"
+        transition={{ duration: 1, ease: EASE, delay: 1.6 }}
+        className="absolute bottom-7 right-5 sm:right-10 lg:right-20 z-10 hidden sm:flex items-center gap-3 text-ivory-muted"
       >
-        <span className="eyebrow text-[10px]">Scroll</span>
-        <motion.span
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <ChevronDown className="size-4" />
-        </motion.span>
-      </motion.a>
+        <span className="eyebrow text-[0.625rem]">Chapter I · The room</span>
+        <span className="block h-px w-12 bg-saffron" />
+      </motion.div>
     </section>
   );
 }

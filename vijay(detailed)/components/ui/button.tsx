@@ -4,26 +4,35 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
+/**
+ * Buttons are flat editorial pills with a hairline border and a confident
+ * hover that swaps the bottom edge to saffron. No scale-1.03 anywhere.
+ */
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-btn font-medium tracking-wide transition-all duration-300 ease-editorial select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/50 focus-visible:ring-offset-2 focus-visible:ring-offset-cream disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98]",
+  "group/btn inline-flex items-center justify-center gap-2.5 font-medium tracking-[0.04em] uppercase transition-colors duration-500 ease-editorial select-none focus-visible:outline-none disabled:opacity-50 disabled:pointer-events-none text-[0.78rem]",
   {
     variants: {
       variant: {
+        // Solid saffron, the loudest CTA. Used on Reserve, Call.
         primary:
-          "bg-terracotta text-cream hover:bg-terracotta-dark hover:scale-[1.03] shadow-sm",
+          "bg-saffron text-ember hover:bg-saffron-warm",
+        // Outlined ivory, used on dark photography. Hover fills to ivory.
         ghost:
-          "bg-transparent text-ink border border-ink/20 hover:border-ink/60 hover:bg-ink/5 hover:scale-[1.03]",
+          "bg-transparent text-ivory border border-ivory/30 hover:bg-ivory hover:text-ember hover:border-ivory",
+        // Outlined on light areas — same idea but tuned for dark body, kept for compatibility.
         ghostLight:
-          "bg-transparent text-cream border border-cream/40 hover:border-cream hover:bg-cream/10 hover:scale-[1.03]",
+          "bg-transparent text-ivory border border-ivory/40 hover:bg-ivory hover:text-ember hover:border-ivory",
+        // Underline link, saffron.
         link:
-          "bg-transparent text-terracotta hover:text-terracotta-dark underline-offset-4 hover:underline px-0",
-        sage:
-          "bg-sage text-cream hover:bg-sage-dark hover:scale-[1.03]",
+          "bg-transparent text-saffron hover:text-saffron-warm px-0 normal-case tracking-normal underline underline-offset-[6px] decoration-saffron/40 hover:decoration-saffron",
+        // Chilli — pressure button, used sparingly (the WhatsApp action).
+        chilli:
+          "bg-chilli text-ivory hover:bg-chilli-deep",
       },
       size: {
-        sm: "h-9 px-4 text-sm",
-        md: "h-11 px-6 text-sm",
-        lg: "h-14 px-8 text-base",
+        sm: "h-10 px-5",
+        md: "h-12 px-7",
+        lg: "h-14 px-9 text-[0.82rem]",
       },
     },
     defaultVariants: { variant: "primary", size: "md" },

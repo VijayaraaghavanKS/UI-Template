@@ -1,51 +1,38 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Asterism — a small editorial divider used between sections.
- * Three diamond marks in a triangle with hairline rules either side.
- * Inspired by old printed menu books and chapter breaks.
+ * Chapter mark — a small editorial divider between sections.
+ * A single saffron square offset against two hairline rules.
+ * Replaces the prior asterism; not a fleuron, not a quill, not a diamond.
  */
-export function Asterism({
+export function ChapterMark({
   className,
-  tone = "ink",
+  tone = "ivory",
 }: {
   className?: string;
-  tone?: "ink" | "terracotta" | "sage";
+  tone?: "ivory" | "saffron";
 }) {
-  const color =
-    tone === "terracotta"
-      ? "text-terracotta"
-      : tone === "sage"
-      ? "text-sage-dark"
-      : "text-ink/40";
+  const color = tone === "saffron" ? "text-saffron" : "text-ivory/30";
 
   return (
     <div
       className={cn(
-        "flex items-center justify-center gap-4 select-none",
+        "flex items-center justify-center gap-5 select-none",
         color,
         className
       )}
       aria-hidden
     >
-      <span className="h-px w-12 sm:w-16 bg-current opacity-50" />
-      <svg
-        viewBox="0 0 60 18"
-        className="h-3 w-auto"
-        fill="currentColor"
-      >
-        <path d="M30 0 L33 6 L30 12 L27 6 Z" />
-        <path d="M10 6 L13 12 L10 18 L7 12 Z" />
-        <path d="M50 6 L53 12 L50 18 L47 12 Z" />
-      </svg>
-      <span className="h-px w-12 sm:w-16 bg-current opacity-50" />
+      <span className="h-px w-14 sm:w-20 bg-current opacity-60" />
+      <span className="block h-1.5 w-1.5 rotate-45 bg-saffron" />
+      <span className="h-px w-14 sm:w-20 bg-current opacity-60" />
     </div>
   );
 }
 
 /**
- * S&S Monogram — typographic brand mark.
- * Two interlocking serifs forming an "S&S" sigil.
+ * S&S Monogram — typographic brand mark for ember canvas.
+ * An italic ampersand inside a thin saffron square.
  */
 export function Monogram({
   className,
@@ -61,35 +48,17 @@ export function Monogram({
       height={size}
       className={cn("select-none", className)}
       fill="none"
-      stroke="currentColor"
-      strokeWidth="1.25"
       aria-hidden
     >
-      <circle cx="32" cy="32" r="30" opacity="0.4" />
-      <circle cx="32" cy="32" r="27" opacity="0.2" strokeDasharray="2 3" />
+      <rect x="2" y="2" width="60" height="60" stroke="currentColor" strokeWidth="1" opacity="0.5" />
       <text
         x="50%"
-        y="54%"
+        y="58%"
         textAnchor="middle"
         dominantBaseline="middle"
-        style={{ fontFamily: "var(--font-fraunces), Georgia, serif", fontStyle: "italic", fontWeight: 500 }}
-        fontSize="22"
+        style={{ fontFamily: "var(--font-instrument), Georgia, serif", fontStyle: "italic" }}
+        fontSize="34"
         fill="currentColor"
-        stroke="none"
-      >
-        S
-      </text>
-      <text
-        x="50%"
-        y="54%"
-        textAnchor="middle"
-        dominantBaseline="middle"
-        style={{ fontFamily: "var(--font-fraunces), Georgia, serif", fontWeight: 400 }}
-        fontSize="10"
-        fill="currentColor"
-        stroke="none"
-        dx="9"
-        dy="-3"
       >
         &amp;
       </text>
@@ -98,8 +67,7 @@ export function Monogram({
 }
 
 /**
- * Course numeral — small italic Roman numeral, used as a section bookmark.
- * E.g. used above each menu dish, on stat cards, on testimonial cards.
+ * Course numeral — small caps numeric chapter index.
  */
 export function CourseNumeral({
   n,
@@ -109,8 +77,16 @@ export function CourseNumeral({
   className?: string;
 }) {
   return (
-    <span className={cn("course-numeral text-base md:text-lg", className)}>
-      {n}.
+    <span
+      className={cn(
+        "font-sans text-[0.7rem] tracking-[0.24em] uppercase text-saffron",
+        className
+      )}
+    >
+      {n}
     </span>
   );
 }
+
+// Backward-compat alias for the prior asterism import (if anything still uses it).
+export const Asterism = ChapterMark;

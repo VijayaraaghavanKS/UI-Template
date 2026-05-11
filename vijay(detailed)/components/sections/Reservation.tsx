@@ -8,26 +8,38 @@ import { Button } from "@/components/ui/button";
 import { cn, EASE } from "@/lib/utils";
 
 const fieldClass =
-  "w-full bg-transparent border-b border-ink/20 focus:border-terracotta focus:outline-none py-3 text-ink placeholder:text-ink-muted/60 transition-colors duration-300 font-sans";
+  "w-full bg-transparent border-b border-ivory/20 focus:border-saffron focus:outline-none py-3 text-ivory placeholder:text-ivory-quiet/70 transition-colors duration-300 font-sans text-[0.95rem]";
 
 export function Reservation() {
   const [sent, setSent] = useState(false);
 
   return (
-    <FadeInSection id="reserve" className="py-20 md:py-32 px-5 sm:px-8 lg:px-16">
-      <div className="mx-auto max-w-3xl">
-        <motion.div variants={itemVariants} className="text-center max-w-2xl mx-auto">
-          <div className="eyebrow text-sage-dark mb-4">Reservations</div>
-          <h2 className="heading-lg text-ink">
-            Hold a table <span className="italic font-normal text-terracotta">in the bungalow.</span>
+    <FadeInSection id="reserve" className="py-24 md:py-40 px-5 sm:px-10 lg:px-20 bg-ember-deep border-y border-ivory/[0.05]">
+      <div className="mx-auto max-w-[1400px] grid lg:grid-cols-12 gap-12 lg:gap-20">
+        {/* Left: editorial header column. */}
+        <motion.div variants={itemVariants} className="lg:col-span-5">
+          <div className="flex items-center gap-3 mb-8">
+            <span className="text-saffron text-[0.7rem] tracking-[0.24em] tabular-nums">07</span>
+            <span className="block h-px w-12 bg-ivory/20" />
+            <span className="eyebrow text-ivory-muted">Reservations</span>
+          </div>
+          <h2 className="heading-lg text-ivory">
+            Hold a table.
+            <br />
+            <span className="italic text-saffron">We confirm by phone.</span>
           </h2>
-          <p className="mt-5 text-ink-muted text-base md:text-lg">
-            We confirm every booking by phone within an hour. For parties of seven
-            or more, please call us directly.
+          <p className="mt-7 text-ivory-muted text-base md:text-[1.05rem] leading-[1.75] max-w-md">
+            Our host rings every booking within the hour. For seven or more,
+            please call us directly. Those tables we arrange in the snug.
+          </p>
+          <p className="mt-6 text-[0.85rem] text-ivory-quiet leading-[1.7] max-w-md">
+            +91 80 1234 5678 · WhatsApp answers fastest between 4 and 6 in the
+            evening.
           </p>
         </motion.div>
 
-        <motion.div variants={itemVariants} className="mt-14 md:mt-16">
+        {/* Right: form, presented as a sequence of editorial lines. */}
+        <motion.div variants={itemVariants} className="lg:col-span-7">
           <AnimatePresence mode="wait">
             {sent ? (
               <motion.div
@@ -36,21 +48,23 @@ export function Reservation() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.6, ease: EASE }}
-                className="rounded-card border border-sage/30 bg-sage/10 p-8 md:p-10 text-center"
+                className="border border-saffron/30 bg-saffron/[0.05] p-10 md:p-12"
               >
-                <div className="mx-auto size-12 rounded-full bg-sage text-cream flex items-center justify-center mb-5">
+                <div className="size-12 border border-saffron text-saffron flex items-center justify-center mb-7">
                   <Check className="size-5" />
                 </div>
-                <h3 className="font-display text-2xl md:text-3xl text-ink">
-                  Thank you. We'll be in touch shortly.
+                <h3 className="font-display text-3xl md:text-4xl text-ivory leading-tight">
+                  Thank you.
+                  <br />
+                  <span className="italic text-saffron">Our host will ring.</span>
                 </h3>
-                <p className="mt-3 text-ink-muted">
-                  Our host will ring you within the hour to confirm. Looking forward
-                  to having you at the table.
+                <p className="mt-5 text-ivory-muted leading-[1.75]">
+                  Within the hour. If you do not hear from us by then, the
+                  number went to a quiet table. Ring back on +91 80 1234 5678.
                 </p>
                 <button
                   onClick={() => setSent(false)}
-                  className="mt-6 text-sm text-terracotta hover:text-terracotta-dark underline underline-offset-4"
+                  className="mt-8 text-[0.78rem] text-saffron hover:text-saffron-warm tracking-[0.18em] uppercase underline underline-offset-[6px] decoration-saffron/40 hover:decoration-saffron transition-colors duration-500"
                 >
                   Make another reservation
                 </button>
@@ -66,28 +80,28 @@ export function Reservation() {
                   e.preventDefault();
                   setSent(true);
                 }}
-                className="space-y-7 md:space-y-8"
+                className="space-y-9"
               >
-                <div className="grid sm:grid-cols-2 gap-7">
-                  <Field label="Name">
-                    <input required type="text" placeholder="Your full name" className={cn(fieldClass)} />
+                <div className="grid sm:grid-cols-2 gap-9">
+                  <Field label="Your name">
+                    <input required type="text" placeholder="As we should greet you" className={cn(fieldClass)} />
                   </Field>
                   <Field label="Phone">
                     <input required type="tel" placeholder="+91" className={cn(fieldClass)} />
                   </Field>
                 </div>
 
-                <div className="grid sm:grid-cols-3 gap-7">
+                <div className="grid sm:grid-cols-3 gap-9">
                   <Field label="Date">
                     <input required type="date" className={cn(fieldClass)} />
                   </Field>
                   <Field label="Time">
                     <input required type="time" defaultValue="19:30" className={cn(fieldClass)} />
                   </Field>
-                  <Field label="Party size">
+                  <Field label="Party">
                     <select required defaultValue="2" className={cn(fieldClass, "appearance-none")}>
                       {Array.from({ length: 6 }, (_, i) => i + 1).map((n) => (
-                        <option key={n} value={n}>
+                        <option key={n} value={n} className="bg-ember-deep text-ivory">
                           {n} {n === 1 ? "guest" : "guests"}
                         </option>
                       ))}
@@ -95,20 +109,21 @@ export function Reservation() {
                   </Field>
                 </div>
 
-                <Field label="Anything we should know?">
+                <Field label="Anything we should know">
                   <textarea
                     rows={3}
-                    placeholder="Birthdays, allergies, a quiet corner — tell us anything."
+                    placeholder="Birthdays, allergies, a quiet corner. Tell us anything."
                     className={cn(fieldClass, "resize-none")}
                   />
                 </Field>
 
-                <div className="pt-2">
-                  <Button type="submit" size="lg" className="w-full sm:w-auto sm:min-w-[260px]">
-                    Request reservation
+                <div className="pt-3">
+                  <Button type="submit" size="lg" className="w-full sm:w-auto sm:min-w-[280px]">
+                    Send the request
                   </Button>
-                  <p className="mt-4 text-xs text-ink-muted">
-                    By submitting, you agree we may contact you on the number provided.
+                  <p className="mt-5 text-xs text-ivory-quiet leading-[1.7]">
+                    By submitting, you agree we may ring you on the number
+                    provided.
                   </p>
                 </div>
               </motion.form>
@@ -123,7 +138,7 @@ export function Reservation() {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="eyebrow text-ink-muted mb-1 block">{label}</span>
+      <span className="eyebrow text-ivory-quiet mb-2 block">{label}</span>
       {children}
     </label>
   );

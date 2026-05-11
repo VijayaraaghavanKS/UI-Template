@@ -1,6 +1,10 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
+/**
+ * Editorial card — a raised slab on the dark canvas, hairline-bordered,
+ * not a SaaS rounded-12px cushion.
+ */
 export const Card = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
@@ -8,7 +12,7 @@ export const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "rounded-card bg-cream-deep/50 border border-ink/5 shadow-card",
+      "rounded-card bg-ember-lacquer border border-ivory/[0.06]",
       className
     )}
     {...props}

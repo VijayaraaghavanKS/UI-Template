@@ -4,15 +4,15 @@ import { Phone, MessageCircle, Navigation } from "lucide-react";
 
 export function MobileBar() {
   return (
-    <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-cream/85 backdrop-blur-xl border-t border-ink/10 shadow-[0_-2px_12px_rgba(31,27,22,0.05)]">
-      <div className="grid grid-cols-3 [&>a]:flex [&>a]:flex-col [&>a]:items-center [&>a]:justify-center [&>a]:gap-1 [&>a]:py-3 [&>a]:text-[11px] [&>a]:font-medium [&>a]:tracking-wide">
-        <a href="tel:+918012345678" className="text-terracotta active:bg-terracotta/5">
+    <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-ember-deep/95 backdrop-blur-lg border-t border-ivory/[0.1]">
+      <div className="grid grid-cols-3 [&>a]:flex [&>a]:flex-col [&>a]:items-center [&>a]:justify-center [&>a]:gap-1 [&>a]:py-3.5 [&>a]:text-[0.62rem] [&>a]:uppercase [&>a]:tracking-[0.2em] [&>a]:font-medium">
+        <a href="tel:+918012345678" className="text-saffron active:bg-saffron/10">
           <Phone className="size-5" />
           <span>Call</span>
         </a>
         <a
           href="https://wa.me/918012345678"
-          className="text-sage-dark border-x border-ink/10 active:bg-sage/5"
+          className="text-chilli border-x border-ivory/10 active:bg-chilli/10"
         >
           <MessageCircle className="size-5" />
           <span>WhatsApp</span>
@@ -21,13 +21,13 @@ export function MobileBar() {
           href="https://maps.google.com/?q=Lavelle+Road+Bengaluru"
           target="_blank"
           rel="noreferrer"
-          className="text-ink active:bg-ink/5"
+          className="text-ivory active:bg-ivory/5"
         >
           <Navigation className="size-5" />
-          <span>Directions</span>
+          <span>Map</span>
         </a>
       </div>
-      <div className="h-[env(safe-area-inset-bottom)] bg-cream/85" />
+      <div className="h-[env(safe-area-inset-bottom)] bg-ember-deep/95" />
     </div>
   );
 }

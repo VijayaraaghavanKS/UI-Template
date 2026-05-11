@@ -8,45 +8,48 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        cream: {
-          DEFAULT: "#FAF6F0",
-          deep: "#F2EBDF",
+        // Bungalow After Dark — dark warm canvas, ember-toned, candlelit.
+        ember: {
+          DEFAULT: "#15110D",  // canvas, charcoal-ember (a tandoor at rest)
+          deep: "#0B0907",     // deepest, behind hero photography
+          lacquer: "#1F1A14",  // raised surface, paper-tier
+          mantle: "#2A241D",   // card / form field
+          glow: "#3B3128",     // top-of-canvas highlight at scroll holds
         },
-        ink: {
-          DEFAULT: "#1F1B16",
-          soft: "#3A3530",
-          muted: "#6B635A",
+        ivory: {
+          DEFAULT: "#EDE5D2",  // body / display primary on dark
+          muted: "#B8AC95",    // muted body
+          quiet: "#7A715F",    // hairline rules, eyebrow secondary
         },
-        terracotta: {
-          DEFAULT: "#C75D3C",
-          dark: "#A94A2D",
-          soft: "#E08A6E",
+        // Single confident accent derived from saffron pigment (the brand name).
+        saffron: {
+          DEFAULT: "#E5A24A",  // hero accent, italic emphasis, prices, CTA fill
+          warm: "#D8923B",     // hover fill
+          quiet: "#9C6B30",    // section eyebrows, subtler accents
         },
-        sage: {
-          DEFAULT: "#8B9D7E",
-          dark: "#6E8163",
-          soft: "#B5C2A9",
+        // Reserved secondary — kashmiri chilli, only for hover/CTA pressure.
+        chilli: {
+          DEFAULT: "#C25C2E",  // hover-on-saffron / focus emphasis
+          deep: "#8F3F1E",     // pressed state, subtle borders on hot CTAs
         },
       },
       fontFamily: {
-        display: ["var(--font-fraunces)", "Georgia", "serif"],
+        display: ["var(--font-instrument)", "Georgia", "serif"],
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
       },
       borderRadius: {
-        card: "12px",
-        btn: "8px",
-        hero: "24px",
+        // Tight, editorial — not cushy SaaS-card 16px.
+        card: "4px",
+        btn: "0px",
+        hero: "0px",
       },
       transitionTimingFunction: {
         editorial: "cubic-bezier(0.16, 1, 0.3, 1)",
       },
       boxShadow: {
-        card: "0 1px 2px rgba(31,27,22,0.04), 0 4px 12px rgba(31,27,22,0.04)",
-        lift: "0 6px 16px rgba(31,27,22,0.08), 0 16px 32px rgba(31,27,22,0.08)",
-      },
-      backgroundImage: {
-        grain:
-          "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.10 0 0 0 0 0.08 0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>\")",
+        card: "0 1px 0 rgba(237,229,210,0.04)",
+        lift: "0 24px 60px rgba(0,0,0,0.55)",
+        glow: "0 0 0 1px rgba(229,162,74,0.4), 0 12px 36px rgba(229,162,74,0.15)",
       },
     },
   },

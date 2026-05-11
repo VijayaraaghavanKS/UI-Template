@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Instrument_Serif, Inter } from "next/font/google";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const instrument = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-fraunces",
-  weight: ["400", "500", "600"],
+  variable: "--font-instrument",
+  weight: ["400"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -17,12 +18,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Saffron & Stone — Slow food, told in three courses.",
+  title: "Saffron & Stone — A bungalow kitchen in Bengaluru.",
   description:
-    "A fine-dining kitchen in Bengaluru cooking seasonal Indian fare with a point of view. Reservations open daily.",
+    "Ten years cooking seasonal Indian fare off Lavelle Road. Tuesday through Sunday, from 6:30. Reservations by phone or WhatsApp.",
   openGraph: {
     title: "Saffron & Stone",
-    description: "Slow food, told in three courses.",
+    description: "A bungalow kitchen in Bengaluru. Open Tuesday to Sunday from 6:30.",
     type: "website",
   },
 };
@@ -33,8 +34,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
-      <body className="bg-cream text-ink grain-overlay relative overflow-x-hidden">
+    <html lang="en" className={`${instrument.variable} ${inter.variable}`}>
+      <body className="bg-ember text-ivory relative overflow-x-hidden">
         {children}
       </body>
     </html>
